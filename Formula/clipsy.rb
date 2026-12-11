@@ -44,6 +44,10 @@ class Clipsy < Formula
 
       To stop and remove from login items:
         clipsy uninstall
+
+      Auto-paste needs Accessibility permission for Homebrew's Python
+      (System Settings > Privacy & Security > Accessibility). Re-grant it
+      after upgrading Python; without it clipsy copies only.
     EOS
   end
 
