@@ -1,0 +1,57 @@
+name: install formula
+
+# The release bot commits formula updates straight to main, and tests.yml only
+# builds formulae on pull requests that change one. This job installs and tests
+# whatever formula is on main after every push, and on demand.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - Formula/**
+      - .github/workflows/install.yml
+  pull_request:
+    paths:
+      - .github/workflows/install.yml
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [ macos-26 ]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install from source
+        run: brew install --build-from-source --verbose brencon/clipsy/clipsy
+
+      - name: brew test
+        run: brew test --verbose brencon/clipsy/clipsy
+
+      - name: Import clipsy and its macOS modules from the installed virtualenv
+        run: |
+          "$(brew --prefix clipsy)/libexec/bin/python" -c '
+          import importlib.metadata as m
+          import AppKit, Quartz, rumps
+          import clipsy.app, clipsy.utils
+          print("clipsy", m.version("clipsy"), "imports ok")
+          '
+
+      - name: Formula version matches the installed package
+        run: |
+          formula=$(brew info --json=v2 brencon/clipsy/clipsy | ruby -rjson -e 'puts JSON.parse(STDIN.read)["formulae"][0]["versions"]["stable"]')
+          installed=$("$(brew --prefix clipsy)/libexec/bin/python" -c 'import importlib.metadata as m; print(m.version("clipsy"))')
+          test "$formula" = "$installed"
