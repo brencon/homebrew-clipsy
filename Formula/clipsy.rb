@@ -45,6 +45,9 @@ class Clipsy < Formula
       To stop and remove from login items:
         clipsy uninstall
 
+      After `brew upgrade clipsy`, choose Quit from the clipsy menu;
+      the login item then starts the new version.
+
       Auto-paste needs Accessibility permission for Homebrew's Python
       (System Settings > Privacy & Security > Accessibility). Re-grant it
       after upgrading Python; without it clipsy copies only.
