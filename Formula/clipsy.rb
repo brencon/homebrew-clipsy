@@ -3,8 +3,8 @@ class Clipsy < Formula
 
   desc "Lightweight clipboard history manager for macOS"
   homepage "https://github.com/brencon/clipsy"
-  url "https://files.pythonhosted.org/packages/42/4b/13e7c1dea28e974369404043af0328635df92ab17a4ccd32be41cc3f8481/clipsy-1.11.4.tar.gz"
-  sha256 "912b2eef60b70562f07bdd761a216d37f599700ddf8795139542d2b5a2ca5b46"
+  url "https://files.pythonhosted.org/packages/98/bc/80171ce14189e66e7c3363f272e679e9e7c3fc4fedee0b5682f325a3bbd3/clipsy-1.11.5.tar.gz"
+  sha256 "d4b8ade9961d707f2ac072fdcec052b705a082b43baac1e2a747cad5c8ca47b5"
   license "MIT"
 
   depends_on :macos
